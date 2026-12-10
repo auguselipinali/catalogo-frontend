@@ -154,14 +154,14 @@
   padding: 10px 16px;
   border: none;
   border-radius: 10px;
-  background: var(--accent);
+  background: var(--magenta);
   color: #fff;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .add:hover:not(:disabled) {
-  background: var(--accent-strong);
+  background: var(--magenta-strong);
 }
 
 .add:disabled {
