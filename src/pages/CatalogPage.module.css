@@ -72,6 +72,18 @@
   display: none;
 }
 
+/* Desktop: sobra ancho, así que mostramos todos los chips en varias filas
+   (sin scroll horizontal ni fade). Mobile mantiene el scroll de arriba. */
+@media (min-width: 768px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 .chip {
   flex: 0 0 auto;
   font: inherit;
