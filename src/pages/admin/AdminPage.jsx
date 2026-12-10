@@ -146,6 +146,7 @@ export default function AdminPage() {
                   <th>Nombre</th>
                   <th>Precio</th>
                   <th>Categoría</th>
+                  <th>Stock</th>
                   <th>Descripción</th>
                   <th>Imagen</th>
                   <th></th>
@@ -159,6 +160,17 @@ export default function AdminPage() {
                       {formatPrice(product.price)}
                     </td>
                     <td>{product.categoryName || 'Sin categoría'}</td>
+                    <td>
+                      <span
+                        className={
+                          product.outOfStock
+                            ? styles.stockOut
+                            : styles.stockIn
+                        }
+                      >
+                        {product.outOfStock ? 'Sin stock' : 'En stock'}
+                      </span>
+                    </td>
                     <td>{truncate(product.description)}</td>
                     <td>{product.imageUrl ? 'Sí' : '—'}</td>
                     <td>

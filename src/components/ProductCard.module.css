@@ -15,9 +15,31 @@
   transform: translateY(-4px);
 }
 
+/* Producto sin stock: card atenuada, pero la etiqueta queda a opacidad plena. */
+.cardOut .imageWrap,
+.cardOut .body {
+  opacity: 0.55;
+}
+
 .imageWrap {
+  position: relative;
   aspect-ratio: 1 / 1;
   background: var(--accent-soft);
+}
+
+/* Etiqueta "Sin stock" sobre la imagen, rojo claro y legible. */
+.outBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fdecec;
+  color: #b3261e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 /* Reset del botón que envuelve la imagen para hacerla ampliable. */
@@ -138,6 +160,11 @@
   transition: background 0.15s ease;
 }
 
-.add:hover {
+.add:hover:not(:disabled) {
   background: var(--accent-strong);
+}
+
+.add:disabled {
+  background: var(--muted-text);
+  cursor: not-allowed;
 }

@@ -16,7 +16,7 @@ function detectHover() {
 }
 
 export default function ProductCard({ product }) {
-  const { id, name, price, description, imageUrl } = product
+  const { id, name, price, description, imageUrl, outOfStock } = product
   const { addItem } = useCart()
   const [imgFailed, setImgFailed] = useState(false)
   const [zoomed, setZoomed] = useState(false)
@@ -61,8 +61,11 @@ export default function ProductCard({ product }) {
   }
 
   return (
-    <article className={styles.card}>
+    <article
+      className={`${styles.card} ${outOfStock ? styles.cardOut : ''}`}
+    >
       <div className={styles.imageWrap}>
+        {outOfStock && <span className={styles.outBadge}>Sin stock</span>}
         {showPlaceholder ? (
           <div className={styles.placeholder} aria-hidden="true">
             <span className={styles.placeholderIcon}>✿</span>
@@ -111,8 +114,9 @@ export default function ProductCard({ product }) {
           className={styles.add}
           type="button"
           onClick={() => addItem(id)}
+          disabled={outOfStock}
         >
-          Agregar
+          {outOfStock ? 'Sin stock' : 'Agregar'}
         </button>
       </div>
     </article>
