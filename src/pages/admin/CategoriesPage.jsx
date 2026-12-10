@@ -8,6 +8,7 @@ import {
   SessionExpiredError,
 } from '../../api/admin'
 import { clearToken } from '../../lib/session'
+import { normalize } from '../../lib/text'
 import styles from './CategoriesPage.module.css'
 
 export default function CategoriesPage() {
@@ -23,6 +24,7 @@ export default function CategoriesPage() {
   const [editingName, setEditingName] = useState('')
   const [savingId, setSavingId] = useState(null)
   const [deletingId, setDeletingId] = useState(null)
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     let active = true
@@ -166,9 +168,29 @@ export default function CategoriesPage() {
       return <p className={styles.state}>Todavía no tenés categorías.</p>
     }
 
+    // Filtrado en vivo, derivado en render (mismo patrón que los otros
+    // buscadores). Tolerante a mayúsculas y acentos. Vacío -> todas.
+    const q = normalize(query)
+    const visible = q
+      ? categories.filter((c) => normalize(c.name).includes(q))
+      : categories
+
     return (
-      <ul className={styles.list}>
-        {categories.map((category) => (
+      <>
+        <input
+          className={styles.search}
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Buscar categorías…"
+          aria-label="Buscar categorías"
+        />
+
+        {visible.length === 0 ? (
+          <p className={styles.state}>No se encontraron categorías.</p>
+        ) : (
+          <ul className={styles.list}>
+            {visible.map((category) => (
           <li key={category.id} className={styles.row}>
             {editingId === category.id ? (
               <form className={styles.editForm} onSubmit={handleSaveEdit}>
@@ -222,7 +244,9 @@ export default function CategoriesPage() {
             )}
           </li>
         ))}
-      </ul>
+          </ul>
+        )}
+      </>
     )
   }
 }
