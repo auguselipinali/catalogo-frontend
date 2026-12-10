@@ -22,14 +22,14 @@ export function CartProvider({ slug, products, children }) {
   const [isOpen, setIsOpen] = useState(false)
 
   // Reconciliación: cruzamos lo guardado contra los productos actuales.
-  // - producto que ya no existe -> se descarta;
+  // - producto que ya no existe O pasó a sin stock -> se descarta;
   // - precio y nombre -> siempre del API;
   // - subtotal = price * qty.
   const detailedItems = useMemo(() => {
     return items
       .map(({ id, qty }) => {
         const product = products.find((p) => p.id === id)
-        if (!product) return null
+        if (!product || product.outOfStock) return null
         return {
           id,
           qty,

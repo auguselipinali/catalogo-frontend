@@ -22,6 +22,10 @@ export default function ProductForm({
   const [categoryId, setCategoryId] = useState(initialValues?.categoryId ?? '')
   const [categories, setCategories] = useState([])
   const [categoriesFailed, setCategoriesFailed] = useState(false)
+  // Por defecto desmarcado = en stock. En editar viene de initialValues.
+  const [outOfStock, setOutOfStock] = useState(
+    initialValues?.outOfStock ?? false,
+  )
   const [validationError, setValidationError] = useState('')
 
   // Categorías del tenant para el selector. Si falla, dejamos el select
@@ -63,6 +67,7 @@ export default function ProductForm({
       description: description.trim(),
       imageUrl: imageUrl.trim() || null,
       categoryId: categoryId || null,
+      outOfStock,
     })
   }
 
@@ -133,6 +138,15 @@ export default function ProductForm({
           onChange={(e) => setImageUrl(e.target.value)}
           placeholder="https://…"
         />
+      </label>
+
+      <label className={styles.checkboxLabel}>
+        <input
+          type="checkbox"
+          checked={outOfStock}
+          onChange={(e) => setOutOfStock(e.target.checked)}
+        />
+        Sin stock
       </label>
 
       {(validationError || error) && (

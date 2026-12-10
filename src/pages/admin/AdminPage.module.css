@@ -136,6 +136,27 @@
   background: #fdecec;
 }
 
+/* Pills de estado de stock en la tabla (verde/rojo solo en el panel). */
+.stockIn,
+.stockOut {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stockIn {
+  background: #e7f6ec;
+  color: #1a7f3c;
+}
+
+.stockOut {
+  background: #fdecec;
+  color: #b3261e;
+}
+
 /* Buscador de la tabla, coherente con los inputs del panel. */
 .search {
   width: 100%;
