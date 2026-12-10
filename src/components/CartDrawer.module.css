@@ -183,6 +183,58 @@
   color: var(--text-strong);
 }
 
+/* Datos del cliente antes de enviar el pedido. */
+.customerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input,
+.textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-strong);
+  transition: border-color 0.15s ease;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.inputError,
+.inputError:focus {
+  border-color: #b3261e;
+}
+
+.fieldError {
+  font-size: 0.8rem;
+  color: #b3261e;
+}
+
 /* Acción principal del carrito en magenta de la marca (acento puntual),
    destacándose del verde menta que domina el resto del catálogo. */
 .order {
