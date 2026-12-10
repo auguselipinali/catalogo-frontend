@@ -1,0 +1,101 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 24px;
+}
+
+.scroller {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding-right: 24px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* Fade en el borde derecho que insinúa que hay más chips (mobile). */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 28px),
+    transparent
+  );
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Flechas de navegación: solo en desktop (≥768px). En mobile se desliza con
+   el dedo, así que quedan ocultas. */
+.arrow {
+  display: none;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.arrow:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .arrow {
+    display: flex;
+  }
+
+  /* Con flechas visibles el fade es redundante; lo quitamos en desktop. */
+  .scroller {
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.chip {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.chipActive {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.chipActive:hover {
+  color: #fff;
+}

@@ -5,6 +5,7 @@ import { normalize } from '../lib/text'
 import { CartProvider } from '../cart/CartProvider'
 import Header from '../components/Header'
 import ProductCard from '../components/ProductCard'
+import CategoryChips from '../components/CategoryChips'
 import CartButton from '../components/CartButton'
 import CartDrawer from '../components/CartDrawer'
 import SiteFooter from '../components/SiteFooter'
@@ -143,29 +144,11 @@ export default function CatalogPage() {
           </div>
 
           {categories.length > 0 && (
-            <div className={styles.chips}>
-              <button
-                type="button"
-                className={`${styles.chip} ${
-                  selectedCategoryId === null ? styles.chipActive : ''
-                }`}
-                onClick={() => setSelectedCategoryId(null)}
-              >
-                Todos
-              </button>
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  className={`${styles.chip} ${
-                    selectedCategoryId === category.id ? styles.chipActive : ''
-                  }`}
-                  onClick={() => setSelectedCategoryId(category.id)}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
+            <CategoryChips
+              categories={categories}
+              selectedCategoryId={selectedCategoryId}
+              onSelect={setSelectedCategoryId}
+            />
           )}
 
           {visible.length === 0 ? (
