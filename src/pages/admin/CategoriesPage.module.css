@@ -49,6 +49,26 @@
   border-color: var(--accent);
 }
 
+/* Buscador de la lista, coherente con el buscador de productos del admin. */
+.search {
+  width: 100%;
+  max-width: 360px;
+  font: inherit;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-strong);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
 .add {
   font: inherit;
   font-weight: 700;
