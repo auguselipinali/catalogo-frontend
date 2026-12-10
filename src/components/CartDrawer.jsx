@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useCart } from '../cart/CartContext'
 import { formatPrice } from '../lib/format'
 import { buildOrderMessage, buildWhatsappUrl } from '../cart/whatsapp'
@@ -17,6 +17,10 @@ export default function CartDrawer() {
     removeItem,
   } = useCart()
 
+  const [name, setName] = useState('')
+  const [note, setNote] = useState('')
+  const [nameError, setNameError] = useState(false)
+
   // Cerrar con Esc mientras está abierto.
   useEffect(() => {
     if (!isOpen) return
@@ -32,8 +36,22 @@ export default function CartDrawer() {
   const isEmpty = detailedItems.length === 0
   const canOrder = !isEmpty && Boolean(WHATSAPP_NUMBER)
 
+  function handleNameChange(e) {
+    setName(e.target.value)
+    if (nameError) setNameError(false)
+  }
+
   function handleOrder() {
-    const message = buildOrderMessage(detailedItems, total)
+    // El nombre es obligatorio: sin él, no abrimos WhatsApp.
+    if (!name.trim()) {
+      setNameError(true)
+      return
+    }
+
+    const message = buildOrderMessage(detailedItems, total, {
+      name: name.trim(),
+      note,
+    })
     window.open(
       buildWhatsappUrl(WHATSAPP_NUMBER, message),
       '_blank',
@@ -116,6 +134,43 @@ export default function CartDrawer() {
             <span>Total</span>
             <span className={styles.totalValue}>{formatPrice(total)}</span>
           </div>
+
+          {!isEmpty && (
+            <div className={styles.customerForm}>
+              <label className={styles.field}>
+                <span className={styles.label}>Tu nombre</span>
+                <input
+                  className={`${styles.input} ${
+                    nameError ? styles.inputError : ''
+                  }`}
+                  type="text"
+                  value={name}
+                  onChange={handleNameChange}
+                  placeholder="Ej: María González"
+                  aria-label="Tu nombre"
+                  aria-invalid={nameError}
+                />
+                {nameError && (
+                  <span className={styles.fieldError}>
+                    Ingresá tu nombre para continuar
+                  </span>
+                )}
+              </label>
+
+              <label className={styles.field}>
+                <span className={styles.label}>Aclaración (opcional)</span>
+                <textarea
+                  className={styles.textarea}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Ej: horario de entrega, color preferido…"
+                  rows={2}
+                  aria-label="Aclaración (opcional)"
+                />
+              </label>
+            </div>
+          )}
+
           <button
             className={styles.order}
             type="button"
