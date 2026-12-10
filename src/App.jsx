@@ -11,7 +11,7 @@ function Home() {
   return (
     <main className="home">
       <p>
-        Indicá un comercio en la URL, por ejemplo <code>/lore</code>.
+        Indicá un comercio en la URL, por ejemplo <code>/mi-tienda</code>.
       </p>
     </main>
   )
